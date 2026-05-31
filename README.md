@@ -72,7 +72,7 @@ v2ray_bot/
 
 این پروژه توسط تیم زیر توسعه یافته است:
 
-- [@victus](https://github.com/Metixpro) - توسعه‌دهنده
+- [@Metixpro](https://github.com/Metixpro) - توسعه‌دهنده
 - [@evixorg](https://github.com/evixorg) - توسعه‌دهنده
 
 ### مشارکت در پروژه
