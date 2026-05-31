@@ -6,7 +6,7 @@
 
 ```bash
 # کلون کردن پروژه
-git clone https://github.com/yourusername/v2ray_bot.git
+git clone https://github.com/Metixpro/v2ray_bot.git
 cd v2ray_bot
 
 # نصب وابستگی‌ها
