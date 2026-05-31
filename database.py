@@ -678,4 +678,105 @@ def get_ticket_messages(ticket_id: int) -> List[sqlite3.Row]:
         return []
 
 
+# ─── Statistics ───────────────────────────────────────────────────────────────
+
+def get_statistics() -> dict:
+    """دریافت آمار کامل ربات."""
+    try:
+        conn = get_conn()
+
+        # آمار کاربران
+        total_users = conn.execute("SELECT COUNT(*) as cnt FROM users").fetchone()["cnt"]
+        banned_users = conn.execute("SELECT COUNT(*) as cnt FROM users WHERE is_banned=1").fetchone()["cnt"]
+        active_users = total_users - banned_users
+
+        # آمار سرویس‌ها
+        total_services = conn.execute("SELECT COUNT(*) as cnt FROM services WHERE is_active=1").fetchone()["cnt"]
+        total_configs = conn.execute("SELECT COUNT(*) as cnt FROM configs").fetchone()["cnt"]
+        sold_configs = conn.execute("SELECT COUNT(*) as cnt FROM configs WHERE is_sold=1").fetchone()["cnt"]
+        available_configs = total_configs - sold_configs
+
+        # آمار سفارشات
+        total_orders = conn.execute("SELECT COUNT(*) as cnt FROM orders").fetchone()["cnt"]
+        pending_orders = conn.execute("SELECT COUNT(*) as cnt FROM orders WHERE status='pending'").fetchone()["cnt"]
+        approved_orders = conn.execute("SELECT COUNT(*) as cnt FROM orders WHERE status='approved'").fetchone()["cnt"]
+        rejected_orders = conn.execute("SELECT COUNT(*) as cnt FROM orders WHERE status='rejected'").fetchone()["cnt"]
+
+        # آمار مالی
+        total_revenue = conn.execute("""
+            SELECT COALESCE(SUM(s.price), 0) as total
+            FROM orders o
+            JOIN services s ON o.service_id = s.id
+            WHERE o.status='approved'
+        """).fetchone()["total"]
+
+        pending_revenue = conn.execute("""
+            SELECT COALESCE(SUM(s.price), 0) as total
+            FROM orders o
+            JOIN services s ON o.service_id = s.id
+            WHERE o.status='pending'
+        """).fetchone()["total"]
+
+        # آمار تیکت‌ها
+        total_tickets = conn.execute("SELECT COUNT(*) as cnt FROM support_tickets").fetchone()["cnt"]
+        open_tickets = conn.execute("SELECT COUNT(*) as cnt FROM support_tickets WHERE status='open'").fetchone()["cnt"]
+        closed_tickets = total_tickets - open_tickets
+
+        # آمار اشتراک‌های فعال
+        active_subs = conn.execute("""
+            SELECT COUNT(*) as cnt FROM orders
+            WHERE status='approved'
+              AND (expires_at IS NULL OR expires_at > datetime('now','localtime'))
+        """).fetchone()["cnt"]
+
+        # محبوب‌ترین سرویس‌ها
+        popular_services = conn.execute("""
+            SELECT s.name, COUNT(o.id) as sales
+            FROM orders o
+            JOIN services s ON o.service_id = s.id
+            WHERE o.status='approved'
+            GROUP BY s.id
+            ORDER BY sales DESC
+            LIMIT 5
+        """).fetchall()
+
+        conn.close()
+
+        return {
+            "users": {
+                "total": total_users,
+                "active": active_users,
+                "banned": banned_users,
+            },
+            "services": {
+                "total": total_services,
+                "configs_total": total_configs,
+                "configs_sold": sold_configs,
+                "configs_available": available_configs,
+            },
+            "orders": {
+                "total": total_orders,
+                "pending": pending_orders,
+                "approved": approved_orders,
+                "rejected": rejected_orders,
+            },
+            "financial": {
+                "total_revenue": total_revenue,
+                "pending_revenue": pending_revenue,
+            },
+            "tickets": {
+                "total": total_tickets,
+                "open": open_tickets,
+                "closed": closed_tickets,
+            },
+            "subscriptions": {
+                "active": active_subs,
+            },
+            "popular_services": [dict(s) for s in popular_services],
+        }
+    except Exception as e:
+        logger.error(f"get_statistics error: {e}")
+        return {}
+
+
 init_db()

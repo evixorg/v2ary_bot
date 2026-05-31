@@ -78,6 +78,68 @@ async def admin_panel_cb(update: Update, context: ContextTypes.DEFAULT_TYPE):
     )
 
 
+# ─── آمار و گزارشات ───────────────────────────────────────────────────────────
+
+@_admin_guard
+async def statistics_cb(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    """نمایش آمار کامل ربات با اطلاعات مالی."""
+    stats = db.get_statistics()
+
+    if not stats:
+        await update.callback_query.answer("❌ خطا در دریافت آمار", show_alert=True)
+        return
+
+    # ساخت متن آمار
+    text = "📊 *آمار و گزارشات ربات*\n\n"
+
+    # آمار کاربران
+    text += "👥 *کاربران:*\n"
+    text += f"├ کل کاربران: `{stats['users']['total']:,}`\n"
+    text += f"├ کاربران فعال: `{stats['users']['active']:,}`\n"
+    text += f"└ کاربران بن شده: `{stats['users']['banned']:,}`\n\n"
+
+    # آمار سرویس‌ها
+    text += "📦 *سرویس‌ها و کانفیگ‌ها:*\n"
+    text += f"├ تعداد سرویس‌ها: `{stats['services']['total']:,}`\n"
+    text += f"├ کل کانفیگ‌ها: `{stats['services']['configs_total']:,}`\n"
+    text += f"├ کانفیگ‌های فروخته شده: `{stats['services']['configs_sold']:,}`\n"
+    text += f"└ کانفیگ‌های موجود: `{stats['services']['configs_available']:,}`\n\n"
+
+    # آمار سفارشات
+    text += "🛒 *سفارشات:*\n"
+    text += f"├ کل سفارشات: `{stats['orders']['total']:,}`\n"
+    text += f"├ در انتظار تایید: `{stats['orders']['pending']:,}`\n"
+    text += f"├ تایید شده: `{stats['orders']['approved']:,}`\n"
+    text += f"└ رد شده: `{stats['orders']['rejected']:,}`\n\n"
+
+    # آمار مالی
+    text += "💰 *گزارش مالی:*\n"
+    text += f"├ کل درآمد: `{stats['financial']['total_revenue']:,}` تومان\n"
+    text += f"└ درآمد در انتظار: `{stats['financial']['pending_revenue']:,}` تومان\n\n"
+
+    # آمار اشتراک‌ها
+    text += "📋 *اشتراک‌ها:*\n"
+    text += f"└ اشتراک‌های فعال: `{stats['subscriptions']['active']:,}`\n\n"
+
+    # آمار تیکت‌ها
+    text += "🎫 *پشتیبانی:*\n"
+    text += f"├ کل تیکت‌ها: `{stats['tickets']['total']:,}`\n"
+    text += f"├ تیکت‌های باز: `{stats['tickets']['open']:,}`\n"
+    text += f"└ تیکت‌های بسته: `{stats['tickets']['closed']:,}`\n\n"
+
+    # محبوب‌ترین سرویس‌ها
+    if stats['popular_services']:
+        text += "🏆 *محبوب‌ترین سرویس‌ها:*\n"
+        for i, svc in enumerate(stats['popular_services'], 1):
+            text += f"{i}. {svc['name']}: `{svc['sales']:,}` فروش\n"
+
+    await update.callback_query.edit_message_text(
+        text,
+        parse_mode=ParseMode.MARKDOWN,
+        reply_markup=kb.admin_back_kb(),
+    )
+
+
 # ─── خاموش/روشن ──────────────────────────────────────────────────────────────
 
 @_admin_guard

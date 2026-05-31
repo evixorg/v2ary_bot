@@ -79,17 +79,18 @@ def account_kb() -> Markup:
 
 def admin_main_kb() -> Markup:
     return Markup([
-        [_b("📦 مدیریت سرویس‌ها",  cb="admin_services"),
-         _b("🧾 رسیدها",           cb="pending_payments")],
-        [_b("📢 ارسال همگانی",      cb="broadcast_menu"),
-         _b("↪️ فوروارد همگانی",   cb="forward_broadcast")],
-        [_b("🔒 جوین اجباری",       cb="forced_join"),
-         _b("👥 کاربران",           cb="users_list")],
-        [_b("🔍 جستجو کاربر",       cb="search_user"),
-         _b("📋 اشتراک‌های فعال",   cb="active_subs")],
-        [_b("🛡 مدیریت ادمین‌ها",    cb="admin_manage"),
-         _b("⚙️ تنظیمات",          cb="admin_settings")],
-        [_b("🤖 خاموش/روشن ربات",   cb="toggle_bot")],
+        [_b("📊 آمار و گزارشات",     cb="statistics"),
+         _b("📦 مدیریت سرویس‌ها",  cb="admin_services")],
+        [_b("🧾 رسیدها",           cb="pending_payments"),
+         _b("📢 ارسال همگانی",      cb="broadcast_menu")],
+        [_b("↪️ فوروارد همگانی",   cb="forward_broadcast"),
+         _b("🔒 جوین اجباری",       cb="forced_join")],
+        [_b("👥 کاربران",           cb="users_list"),
+         _b("🔍 جستجو کاربر",       cb="search_user")],
+        [_b("📋 اشتراک‌های فعال",   cb="active_subs"),
+         _b("🛡 مدیریت ادمین‌ها",    cb="admin_manage")],
+        [_b("⚙️ تنظیمات",          cb="admin_settings"),
+         _b("🤖 خاموش/روشن ربات",   cb="toggle_bot")],
         [_b("🎫 تیکت‌های پشتیبانی", cb="open_tickets")],
     ])
 

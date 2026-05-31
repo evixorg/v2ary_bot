@@ -68,6 +68,23 @@ v2ray_bot/
 - `/start` - شروع ربات
 - `/admin` - پنل ادمین
 
-## 📝 لایسنس
+## �‍💻 توسعه‌دهندگان
+
+این پروژه توسط تیم زیر توسعه یافته است:
+
+- [@victus](https://github.com/victus) - توسعه‌دهنده اصلی
+- [@evixorg](https://github.com/evixorg) - توسعه‌دهنده
+
+### مشارکت در پروژه
+
+برای مشارکت در توسعه این پروژه:
+
+1. پروژه را Fork کنید
+2. یک Branch جدید بسازید (`git checkout -b feature/amazing-feature`)
+3. تغییرات خود را Commit کنید (`git commit -m 'Add amazing feature'`)
+4. به Branch خود Push کنید (`git push origin feature/amazing-feature`)
+5. یک Pull Request باز کنید
+
+## �📝 لایسنس
 
 MIT License

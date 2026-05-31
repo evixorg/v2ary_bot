@@ -53,6 +53,7 @@ def main():
 
     # ── Admin panel callbacks ──────────────────────────────────────
     app.add_handler(CallbackQueryHandler(AH.admin_panel_cb,       pattern="^admin_panel$"))
+    app.add_handler(CallbackQueryHandler(AH.statistics_cb,        pattern="^statistics$"))
     app.add_handler(CallbackQueryHandler(AH.toggle_bot_cb,        pattern="^toggle_bot$"))
     app.add_handler(CallbackQueryHandler(AH.admin_services_cb,    pattern="^admin_services$"))
     app.add_handler(CallbackQueryHandler(AH.add_service_cb,       pattern="^add_service$"))
